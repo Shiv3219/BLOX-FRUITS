@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Fruits Trading Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-content">
+            <h1 class="logo">🍎 Blox Fruits Trading</h1>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active">Trading</a>
+                <a href="#" class="nav-link">Prices</a>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <section class="hero">
+            <h2>Professional Blox Fruits Trading Calculator</h2>
+            <p>Compare prices and find fair trades instantly</p>
+        </section>
+
+        <section class="trading-section">
+            <div class="trading-grid">
+                <!-- Your Offer Panel -->
+                <div class="offer-panel">
+                    <div class="panel-header"> <h3>Your Offer</h3>
+                        <span class="panel-icon">📦</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Select Fruit</label>
+                            <div class="search-box">
+                                <input id="yourSearch" type="text" placeholder="Search fruit...">
+                                <select id="yourFruit">
+                                    <option value="">-- Choose Fruit --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input id="yourQty" type="number" min="1" value="1">
+                        </div>
+                        <div class="value-display your-value">
+                            <span class="label">Total Value</span>
+                            <span class="amount" id="yourTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Panel -->
+                <div class="comparison-panel">
+                    <div class="vs-badge">VS</div>
+                    <div class="comparison-content">
+                        <div class="value-diff" id="valueDiff">0</div>
+                        <div class="fairness-indicator" id="fairnessIndicator">
+                            <span class="indicator-text">—</span>
+                        </div>
+                        <button id="proposeBtn" class="btn btn-primary">Propose Trade</button>
+                        <button id="swapBtn" class="btn btn-secondary">Swap</button>
+                    </div>
+                </div>
+
+                <!-- Their Offer Panel -->
+                <div class="offer-panel">
+                    <div class="panel-header">
+                        <h3>Their Offer</h3>
+                        <span class="panel-icon">📦</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label>Select Fruit</label>
+                            <div class="search-box">
+                                <input id="theirSearch" type="text" placeholder="Search fruit...">
+                                <select id="theirFruit">
+                                    <option value="">-- Choose Fruit --</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantity</label>
+                            <input id="theirQty" type="number" min="1" value="1">
+                        </div>
+                        <div class="value-display their-value">
+                            <span class="label">Total Value</span>
+                            <span class="amount" id="theirTotal">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fruit Directory -->
+        <section class="fruit-directory">
+            <div class="directory-header">
+                <h3>Fruit Prices & Directory</h3>
+                <div class="directory-controls">
+                    <input id="globalSearch" type="text" placeholder="Search all fruits..." class="search-input">
+                    <select id="sortBy" class="sort-select">
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="name-az">Name: A to Z</option>
+                    </select>
+                </div>
+            </div>
+            <table class="fruit-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Fruit Name</th>
+                        <th>Value</th>
+                        <th>Tier</th>
+                    </tr>
+                </thead>
+                <tbody id="fruitTableBody">
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Fruit Types & Details -->
+        <section class="fruit-types-section">
+            <div class="types-header">
+                <h3>Fruit Types & Details</h3>
+                <p>Browse all fruits organized by type with their Zoan values</p>
+            </div>
+            <div id="fruitTypesList" class="fruit-types-grid">
+            </div>
+        </section>
+
+        <!-- Trade History -->
+        <section class="trade-history">
+            <div class="history-header">
+                <h3>Recent Trades</h3>
+                <button id="clearHistoryBtn" class="btn btn-sm">Clear History</button>
+            </div>
+            <ul id="tradeList" class="trade-list">
+                <li class="empty-state">No trades yet</li>
+            </ul>
+        </section>
+
+        <!-- Stats -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <span class="stat-label">Total Trades</span>
+                <span class="stat-value" id="totalTrades">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Fair Trades</span>
+                <span class="stat-value" id="fairTrades">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Avg Difference</span>
+                <span class="stat-value" id="avgDiff">0</span>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
